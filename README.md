@@ -13,12 +13,27 @@ A tiny macOS menu bar app for toggling `sudo pmset -a disablesleep`.
 
 The menu always reads the current state from `pmset -g`, so it stays correct if you change the setting from the terminal.
 
-## Requirements
+## Install from a release
+
+1. Download `SleepToggle.zip` from the [Releases](../../releases) page, unzip it, and move `SleepToggle.app` to `/Applications`.
+2. Remove the quarantine flag (see below) and open the app.
+
+### Why macOS blocks the first launch
+
+The app is only ad-hoc signed and not notarized by Apple, so when it's downloaded from the internet macOS adds a quarantine flag and Gatekeeper refuses to open it ("Apple could not verify…"). Either right-click the app → **Open** and confirm, or clear the flag in Terminal:
+
+```sh
+xattr -dr com.apple.quarantine /Applications/SleepToggle.app
+```
+
+This is only needed once per download. Builds you make yourself with `build.sh` aren't quarantined. Getting rid of this step entirely would require signing with a paid Apple Developer ID and notarizing the app.
+
+## Build from source
+
+Requirements:
 
 - macOS 13 or later
 - Xcode Command Line Tools (`xcode-select --install`) for `swiftc`
-
-## Build and install
 
 ```sh
 ./build.sh            # builds build/SleepToggle.app
