@@ -37,7 +37,20 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         UserDefaults.standard.register(defaults: [Self.autoKey: true])
         lastOnAC = PowerSource.isOnAC()
         startPowerSourceMonitoring()
+        enableLaunchAtLoginOnFirstRun()
         refresh()
+    }
+
+    /// Only once, so turning it off later sticks. Skipped for dev builds so
+    /// the login item doesn't point at the build folder.
+    private func enableLaunchAtLoginOnFirstRun() {
+        let key = "didSetUpLaunchAtLogin"
+        guard !UserDefaults.standard.bool(forKey: key),
+              Bundle.main.bundlePath.hasPrefix("/Applications/") else { return }
+        UserDefaults.standard.set(true, forKey: key)
+        if SMAppService.mainApp.status != .enabled {
+            try? SMAppService.mainApp.register()
+        }
     }
 
     private func startPowerSourceMonitoring() {

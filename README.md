@@ -9,7 +9,7 @@ A tiny macOS menu bar app for toggling `sudo pmset -a disablesleep`.
 
 - **Prevent Sleep** — toggle `disablesleep` on or off by hand at any time.
 - **Auto-switch on Charger Plug/Unplug** (on by default) — turns Prevent Sleep on when you connect a charger and off when you disconnect. A manual toggle stays in effect until the next plug/unplug.
-- **Launch at Login** — start the app automatically when you log in.
+- **Launch at Login** (on by default) — start the app automatically when you log in. It is enabled once, the first time the app runs from `/Applications`; if you turn it off, it stays off.
 
 The menu always reads the current state from `pmset -g`, so it stays correct if you change the setting from the terminal.
 
